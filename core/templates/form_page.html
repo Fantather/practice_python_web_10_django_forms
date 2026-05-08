@@ -1,0 +1,19 @@
+{% extends "_layout.html" %}
+
+{% block form_content %}
+    <h1>Register</h1>
+    <form method="post" action="{% url "post_user" %}">
+        {% csrf_token %}
+        <div class="input-field">
+            <input type="text" id="first_name" name="name_field">
+            <label for="first_name">First Name</label>
+        </div>
+
+        <div class="input-field">
+            <input type="text" id="last_name" name="surname_field" class="validate">
+            <label for="last_name">Last Name</label>
+        </div>
+        <button class="waves-effect waves-light btn pink"><i class="material-icons left">login</i>Register</button>
+    </form>
+{% endblock form_content %}
+

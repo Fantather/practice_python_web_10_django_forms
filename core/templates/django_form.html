@@ -1,0 +1,15 @@
+{% extends "_layout.html" %}
+
+{% block form_content %}
+
+    <h1>Register</h1>
+    <form method="post" action="{% url "post_user" %}">
+        {% csrf_token %}
+        {{form.as_table}}   
+        {% comment "" %}{{form}} Просто форму выведет{% endcomment %}
+        {% comment "" %}{{form.as_ul}}Unordered list{% endcomment %}
+        {% comment "" %}{{form.as_p}}Paragrafs{% endcomment %}
+
+        <button class="waves-effect waves-light btn pink"><i class="material-icons left">login</i>Register</button>
+    </form>
+{% endblock form_content %}
